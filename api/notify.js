@@ -54,6 +54,8 @@ module.exports = async (req, res) => {
       },
     };
 
+    console.log('[NOTIFY DEBUG] Full payload:', JSON.stringify(message, null, 2));
+
     const response = await admin.messaging().send(message);
     res.status(200).json({ ok: true, id: response });
   } catch (e) {
